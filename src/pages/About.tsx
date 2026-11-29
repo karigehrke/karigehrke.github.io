@@ -84,9 +84,9 @@ const About = () => {
             >
               <div className="aspect-[4/3] overflow-hidden bg-surface">
                 <img
-                  src="/soe-image.png"
-                  alt="SaveOnEnergy.com screenshot"
-                  className="w-full h-full object-cover opacity-75"
+                  src="/txu-monarch.jpg"
+                  alt="TXU Energy shop homepage screenshot"
+                  className="w-full h-full object-cover object-top opacity-75"
                 />
               </div>
               {/* Stat block overlapping bottom-left of image */}
