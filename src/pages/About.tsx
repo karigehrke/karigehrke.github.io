@@ -21,8 +21,8 @@ const About = () => {
               </motion.p>
               <motion.h1
                 className="text-5xl lg:text-8xl font-black tracking-tighter text-fg leading-[0.9] mb-0"
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ y: 50 }}
+                animate={{ y: 0 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               >
                 <span className="text-design">Design</span><br />
@@ -210,7 +210,7 @@ const About = () => {
             <div className="lg:col-span-9 space-y-0">
               {[
                 {
-                  title: 'Frontend Developer (UX/UI Focus)',
+                  title: 'Engineer (Frontend, UX/UI focus)',
                   company: 'Red Ventures',
                   period: '2021 — Present',
                   description: 'Lead engineer for shop.txu.com, my primary focus today, and for shop.energyharbor.com and shop.trieagleenergy.com. Built themeable components used across Bankrate, CNET, and SaveOnEnergy, plus an internal AI tool that checks live code against Figma. Create team workflows with Claude Code, Cursor, Copilot, and Codex, and mentor through code reviews and pair programming.',

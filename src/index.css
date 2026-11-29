@@ -60,7 +60,10 @@
     color: rgb(var(--design));
   }
 
-  .overprint-layer {
+  /* Second ink comes from data-text; the empty alt text keeps it out of the accessibility tree. */
+  .overprint::after {
+    content: attr(data-text);
+    content: attr(data-text) / "";
     position: absolute;
     inset: 0;
     color: rgb(var(--code));
@@ -68,9 +71,10 @@
     transform: translate(0.035em, 0.03em);
     transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
     pointer-events: none;
+    user-select: none;
   }
 
-  .overprint:hover .overprint-layer {
+  .overprint:hover::after {
     transform: translate(0, 0);
   }
 }

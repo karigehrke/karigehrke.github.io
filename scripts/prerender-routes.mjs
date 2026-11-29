@@ -1,44 +1,16 @@
 // Runs after `vite build`. GitHub Pages has no rewrites, so without a file per route
 // every subpage is served from 404.html with a 404 status. This writes dist/<route>.html
 // (Pages serves /projects from projects.html with a 200) and gives each page its own
-// title, description, and social preview tags, plus a sitemap.
-import { readFile, writeFile } from 'node:fs/promises';
+// title, description, and social preview tags, plus a sitemap. Page metadata lives in
+// src/site-meta.json, which the app also reads to update the title on navigation.
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 
-const SITE = 'https://karigehrke.github.io';
+const meta = JSON.parse(await readFile(new URL('../src/site-meta.json', import.meta.url), 'utf8'));
+
+const SITE = meta.site;
 const IMAGE = `${SITE}/og-image.png`;
-
-const routes = [
-  {
-    path: '/',
-    title: 'Kari Gehrke - Frontend Design Engineer',
-    description:
-      'Kari Gehrke is a frontend design engineer who builds interfaces as considered in code as they are in craft, plus the AI workflows that keep design and code in sync.',
-  },
-  {
-    path: '/projects',
-    title: 'Work · Kari Gehrke',
-    description:
-      'Selected work from Kari Gehrke: lead engineering on shop.txu.com and other energy storefronts, shared UI systems, and personal projects.',
-  },
-  {
-    path: '/about',
-    title: 'About · Kari Gehrke',
-    description:
-      'Former graphic designer turned frontend engineer, now lead engineer on energy storefronts at Red Ventures, including shop.txu.com.',
-  },
-  {
-    path: '/lab',
-    title: 'The Lab · Kari Gehrke',
-    description:
-      'Pull on the design tokens behind this portfolio. The preview, contrast checks, and code all update as you go.',
-  },
-  {
-    path: '/contact',
-    title: 'Contact · Kari Gehrke',
-    description:
-      'Get in touch with Kari Gehrke about new opportunities, collaborations, and interesting conversations.',
-  },
-];
+const { routes } = meta;
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -72,6 +44,7 @@ if (!/<title>.*<\/title>/.test(template)) throw new Error('dist/index.html has n
 for (const route of routes) {
   const html = template.replace(/<title>.*<\/title>/, head(route));
   const file = route.path === '/' ? 'dist/index.html' : `dist${route.path}.html`;
+  await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);
   console.log(`prerendered ${route.path} -> ${file}`);
 }

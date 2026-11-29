@@ -3,6 +3,11 @@ import { ArrowRight, Github, Linkedin, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Overprint from '../components/Overprint';
 
+const marqueeItems = [
+  'React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Figma',
+  'Design Systems', 'Design Tokens', 'UI Engineering', 'Motion Design', 'Claude Code', 'Figma MCP', 'GraphQL', 'Node.js',
+];
+
 const Home = () => {
   return (
     <div className="min-h-screen bg-ink text-fg">
@@ -42,8 +47,8 @@ const Home = () => {
             <div className="lg:col-span-9">
               <motion.h1
                 className="text-[13vw] lg:text-[10vw] font-black leading-[0.88] tracking-tighter text-fg"
-                initial={{ opacity: 0, y: 80 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ y: 80 }}
+                animate={{ y: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               >
                 Kari<br />
@@ -123,20 +128,26 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Marquee strip */}
-      <div className="border-y border-line overflow-hidden py-4" aria-hidden="true">
+      {/* Marquee strip — the list is read once; the second copy only exists to loop the animation */}
+      <div className="border-y border-line overflow-hidden py-4">
         <motion.div
-          className="flex gap-12 whitespace-nowrap"
+          className="flex w-max whitespace-nowrap"
           animate={{ x: ['0%', '-50%'] }}
           transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
         >
-          {[...Array(4)].flatMap(() => [
-            'React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Figma',
-            'Design Systems', 'Design Tokens', 'UI Engineering', 'Motion Design', 'Claude Code', 'Figma MCP', 'GraphQL', 'Node.js',
-          ]).map((item, i) => (
-            <span key={i} className="text-xs tracking-[0.25em] uppercase text-muted font-medium">
-              {item} <span className={`${['text-design', 'text-code', 'text-overlap'][i % 3]} mx-4`}>·</span>
-            </span>
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              className="flex gap-12 pr-12"
+              {...(copy === 0 ? { 'aria-label': 'Tools and skills' } : { 'aria-hidden': true })}
+            >
+              {marqueeItems.map((item, i) => (
+                <li key={item} className="text-xs tracking-[0.25em] uppercase text-muted font-medium">
+                  {item}
+                  <span className={`${['text-design', 'text-code', 'text-overlap'][i % 3]} mx-4`} aria-hidden="true">·</span>
+                </li>
+              ))}
+            </ul>
           ))}
         </motion.div>
       </div>
@@ -160,7 +171,7 @@ const Home = () => {
                 <span className="text-overlap">Fully both.</span>
               </h2>
               <p className="text-muted text-sm leading-relaxed">
-                Most designers can't read the code. Most engineers can't read the room. I do both — and that changes what's possible.
+                I speak both languages, design and code, and that changes what's possible.
               </p>
             </motion.div>
 

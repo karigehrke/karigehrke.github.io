@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
@@ -6,12 +7,26 @@ import About from './pages/About';
 import Projects from './pages/Projects';
 import Lab from './pages/Lab';
 import Contact from './pages/Contact';
+import CaseStudy from './pages/CaseStudy';
+import meta from './site-meta.json';
+
+// The build writes each page's title and description into its own HTML file;
+// this keeps them in step when navigating inside the app.
+const usePageMeta = (pathname: string) => {
+  useEffect(() => {
+    const path = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
+    const route = meta.routes.find((r) => r.path === path) ?? meta.routes[0];
+    document.title = route.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', route.description);
+  }, [pathname]);
+};
 
 const AnimatedRoutes = () => {
   const location = useLocation();
+  usePageMeta(location.pathname);
 
   return (
-    <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
+    <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo(0, 0)}>
       <motion.div
         key={location.pathname}
         initial={{ opacity: 0 }}
@@ -24,7 +39,9 @@ const AnimatedRoutes = () => {
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/lab" element={<Lab />} />
+          <Route path="/work/:slug" element={<CaseStudy />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </motion.div>
     </AnimatePresence>
