@@ -398,8 +398,8 @@ const Home = () => {
             >
               <div className="aspect-[3/2] lg:aspect-auto lg:h-full min-h-[320px] overflow-hidden bg-surface">
                 <img
-                  src="/soe-image.png"
-                  alt="SaveOnEnergy.com screenshot"
+                  src="/tee-image.png"
+                  alt="TriEagle Energy Marketplace screenshot"
                   className="w-full h-full object-cover opacity-75 hover:opacity-95 transition-opacity duration-500"
                 />
               </div>
