@@ -145,9 +145,9 @@ ${tokenEntries(theme).map(([name, value]) => `  ${name}: ${value};`).join('\n')}
 
 <article className="${cardClasses}">
   <p className="text-xs uppercase tracking-[0.2em] text-code">Engineer</p>
-  <h3 className="mt-2 text-2xl font-black text-fg">Solar Lead Form Widget</h3>
+  <h3 className="mt-2 text-2xl font-black text-fg">Solar Estimator Widget</h3>
   <p className="mt-3 text-sm leading-relaxed text-fg-soft">
-    Reusable estimator deployed across major energy platforms.
+    One themeable widget shipped across Bankrate, CNET, and SaveOnEnergy.
   </p>
   <button type="button" className="mt-6 ${buttonClasses}">
     View project
@@ -250,9 +250,9 @@ ${tokenEntries(theme).map(([name, value]) => `  ${name}: ${value};`).join('\n')}
               <div style={scopedTokens} className="bg-ink border border-line px-6 py-12 lg:px-16 lg:py-20 transition-colors duration-300">
                 <article className={`${cardClasses} max-w-md mx-auto transition-all duration-300`}>
                   <p className="text-xs uppercase tracking-[0.2em] text-code">Engineer</p>
-                  <h3 className="mt-2 text-2xl font-black text-fg">Solar Lead Form Widget</h3>
+                  <h3 className="mt-2 text-2xl font-black text-fg">Solar Estimator Widget</h3>
                   <p className="mt-3 text-sm leading-relaxed text-fg-soft">
-                    Reusable estimator deployed across major energy platforms.
+                    One themeable widget shipped across Bankrate, CNET, and SaveOnEnergy.
                   </p>
                   <button type="button" className={`mt-6 ${buttonClasses}`}>
                     View project
