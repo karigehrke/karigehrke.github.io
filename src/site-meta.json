@@ -1,0 +1,45 @@
+{
+  "site": "https://karigehrke.github.io",
+  "routes": [
+    {
+      "path": "/",
+      "title": "Kari Gehrke - Frontend Design Engineer",
+      "description": "Kari Gehrke is a frontend design engineer who builds interfaces as considered in code as they are in craft, plus the AI workflows that keep design and code in sync."
+    },
+    {
+      "path": "/projects",
+      "title": "Work · Kari Gehrke",
+      "description": "Case studies from Kari Gehrke: an AI visual QA tool that checks live code against Figma, the TXU Energy shop, and a multi-state energy platform."
+    },
+    {
+      "path": "/work/ai-visual-qa",
+      "title": "AI Visual QA Tool · Kari Gehrke",
+      "description": "Case study: an internal AI tool that compares live frontend output against Figma source files to catch design drift before it ships."
+    },
+    {
+      "path": "/work/txu-energy",
+      "title": "TXU Energy Shop · Kari Gehrke",
+      "description": "Case study: leading the homepage-to-offers experience on shop.txu.com, from ZIP-first hero to plan types matched to how a home uses energy."
+    },
+    {
+      "path": "/work/usge-platform",
+      "title": "Multi-State Energy Platform · Kari Gehrke",
+      "description": "Case study: the architecture behind one codebase serving seven energy shopping domains."
+    },
+    {
+      "path": "/about",
+      "title": "About · Kari Gehrke",
+      "description": "Former graphic designer turned frontend engineer, now lead engineer on energy storefronts at Red Ventures, including shop.txu.com."
+    },
+    {
+      "path": "/lab",
+      "title": "The Lab · Kari Gehrke",
+      "description": "Pull on the design tokens behind this portfolio. The preview, contrast checks, and code all update as you go."
+    },
+    {
+      "path": "/contact",
+      "title": "Contact · Kari Gehrke",
+      "description": "Get in touch with Kari Gehrke about new opportunities, collaborations, and interesting conversations."
+    }
+  ]
+}

@@ -21,8 +21,8 @@ const About = () => {
               </motion.p>
               <motion.h1
                 className="text-5xl lg:text-8xl font-black tracking-tighter text-fg leading-[0.9] mb-0"
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ y: 50 }}
+                animate={{ y: 0 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               >
                 <span className="text-design">Design</span><br />
@@ -84,9 +84,9 @@ const About = () => {
             >
               <div className="aspect-[4/3] overflow-hidden bg-surface">
                 <img
-                  src="/soe-image.png"
-                  alt="SaveOnEnergy.com screenshot"
-                  className="w-full h-full object-cover opacity-75"
+                  src="/txu-monarch.jpg"
+                  alt="TXU Energy shop homepage screenshot"
+                  className="w-full h-full object-cover object-top opacity-75"
                 />
               </div>
               {/* Stat block overlapping bottom-left of image */}
@@ -210,7 +210,7 @@ const About = () => {
             <div className="lg:col-span-9 space-y-0">
               {[
                 {
-                  title: 'Frontend Developer (UX/UI Focus)',
+                  title: 'Engineer (Frontend, UX/UI focus)',
                   company: 'Red Ventures',
                   period: '2021 — Present',
                   description: 'Lead engineer for shop.txu.com, my primary focus today, and for shop.energyharbor.com and shop.trieagleenergy.com. Built themeable components used across Bankrate, CNET, and SaveOnEnergy, plus an internal AI tool that checks live code against Figma. Create team workflows with Claude Code, Cursor, Copilot, and Codex, and mentor through code reviews and pair programming.',
@@ -279,13 +279,9 @@ const About = () => {
               <h2 className="text-2xl font-black text-fg leading-tight mb-4">
                 Building on<br />my own time.
               </h2>
-              <Link
-                to="/projects"
-                className="group inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase font-semibold text-design hover:text-fg transition-colors"
-              >
-                See all work
-                <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              <p className="text-sm text-fg-soft leading-relaxed">
+                A crew app for ultramarathons and a plant care tracker, both still in progress. Ask me more about them.
+              </p>
             </motion.div>
 
             {/* Large image behind — cols 4–10 */}

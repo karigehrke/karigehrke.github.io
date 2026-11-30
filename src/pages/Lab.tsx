@@ -145,9 +145,9 @@ ${tokenEntries(theme).map(([name, value]) => `  ${name}: ${value};`).join('\n')}
 
 <article className="${cardClasses}">
   <p className="text-xs uppercase tracking-[0.2em] text-code">Engineer</p>
-  <h3 className="mt-2 text-2xl font-black text-fg">Solar Lead Form Widget</h3>
+  <h3 className="mt-2 text-2xl font-black text-fg">Solar Estimator Widget</h3>
   <p className="mt-3 text-sm leading-relaxed text-fg-soft">
-    Reusable estimator deployed across major energy platforms.
+    One themeable widget shipped across Bankrate, CNET, and SaveOnEnergy.
   </p>
   <button type="button" className="mt-6 ${buttonClasses}">
     View project
@@ -182,8 +182,8 @@ ${tokenEntries(theme).map(([name, value]) => `  ${name}: ${value};`).join('\n')}
               </motion.p>
               <motion.h1
                 className="text-5xl lg:text-7xl font-black tracking-tighter leading-none"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ y: 40 }}
+                animate={{ y: 0 }}
                 transition={{ duration: 0.6 }}
               >
                 <Overprint>The Lab</Overprint>
@@ -250,9 +250,9 @@ ${tokenEntries(theme).map(([name, value]) => `  ${name}: ${value};`).join('\n')}
               <div style={scopedTokens} className="bg-ink border border-line px-6 py-12 lg:px-16 lg:py-20 transition-colors duration-300">
                 <article className={`${cardClasses} max-w-md mx-auto transition-all duration-300`}>
                   <p className="text-xs uppercase tracking-[0.2em] text-code">Engineer</p>
-                  <h3 className="mt-2 text-2xl font-black text-fg">Solar Lead Form Widget</h3>
+                  <h3 className="mt-2 text-2xl font-black text-fg">Solar Estimator Widget</h3>
                   <p className="mt-3 text-sm leading-relaxed text-fg-soft">
-                    Reusable estimator deployed across major energy platforms.
+                    One themeable widget shipped across Bankrate, CNET, and SaveOnEnergy.
                   </p>
                   <button type="button" className={`mt-6 ${buttonClasses}`}>
                     View project

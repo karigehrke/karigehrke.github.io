@@ -2,6 +2,13 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Github, Linkedin, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Overprint from '../components/Overprint';
+import { CaseStudyThumb } from '../components/WorkVisual';
+import { caseStudies } from '../data/work';
+
+const marqueeItems = [
+  'React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Figma',
+  'Design Systems', 'Design Tokens', 'UI Engineering', 'Motion Design', 'Claude Code', 'Figma MCP', 'GraphQL', 'Node.js',
+];
 
 const Home = () => {
   return (
@@ -42,8 +49,8 @@ const Home = () => {
             <div className="lg:col-span-9">
               <motion.h1
                 className="text-[13vw] lg:text-[10vw] font-black leading-[0.88] tracking-tighter text-fg"
-                initial={{ opacity: 0, y: 80 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ y: 80 }}
+                animate={{ y: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               >
                 Kari<br />
@@ -123,20 +130,26 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Marquee strip */}
-      <div className="border-y border-line overflow-hidden py-4" aria-hidden="true">
+      {/* Marquee strip — the list is read once; the second copy only exists to loop the animation */}
+      <div className="border-y border-line overflow-hidden py-4">
         <motion.div
-          className="flex gap-12 whitespace-nowrap"
+          className="flex w-max whitespace-nowrap"
           animate={{ x: ['0%', '-50%'] }}
           transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
         >
-          {[...Array(4)].flatMap(() => [
-            'React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Figma',
-            'Design Systems', 'Design Tokens', 'UI Engineering', 'Motion Design', 'Claude Code', 'Figma MCP', 'GraphQL', 'Node.js',
-          ]).map((item, i) => (
-            <span key={i} className="text-xs tracking-[0.25em] uppercase text-muted font-medium">
-              {item} <span className={`${['text-design', 'text-code', 'text-overlap'][i % 3]} mx-4`}>·</span>
-            </span>
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              className="flex gap-12 pr-12"
+              {...(copy === 0 ? { 'aria-label': 'Tools and skills' } : { 'aria-hidden': true })}
+            >
+              {marqueeItems.map((item, i) => (
+                <li key={item} className="text-xs tracking-[0.25em] uppercase text-muted font-medium">
+                  {item}
+                  <span className={`${['text-design', 'text-code', 'text-overlap'][i % 3]} mx-4`} aria-hidden="true">·</span>
+                </li>
+              ))}
+            </ul>
           ))}
         </motion.div>
       </div>
@@ -160,7 +173,7 @@ const Home = () => {
                 <span className="text-overlap">Fully both.</span>
               </h2>
               <p className="text-muted text-sm leading-relaxed">
-                Most designers can't read the code. Most engineers can't read the room. I do both — and that changes what's possible.
+                I speak both languages, design and code, and that changes what's possible.
               </p>
             </motion.div>
 
@@ -174,14 +187,14 @@ const Home = () => {
             >
               <div className="aspect-[4/3] overflow-hidden bg-surface">
                 <img
-                  src="/eh-image.png"
-                  alt="Energy Harbor Marketplace screenshot"
-                  className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500"
+                  src="/txu-monarch.jpg"
+                  alt="TXU Energy shop homepage screenshot"
+                  className="w-full h-full object-cover object-top opacity-80 hover:opacity-100 transition-opacity duration-500"
                 />
               </div>
               {/* Floating label pinned to bottom-left of this image */}
               <div className="absolute -bottom-4 left-4 bg-ink border border-line px-4 py-2 z-20">
-                <p className="text-xs tracking-[0.15em] uppercase text-design font-medium">Energy Harbor</p>
+                <p className="text-xs tracking-[0.15em] uppercase text-design font-medium">TXU Energy</p>
               </div>
             </motion.div>
 
@@ -197,13 +210,13 @@ const Home = () => {
               <div className="absolute -top-3 -left-3 w-full h-full border border-edge z-0" aria-hidden="true" />
               <div className="aspect-[4/3] overflow-hidden bg-surface relative z-10">
                 <img
-                  src="/crew-app-image.png"
-                  alt="UltraCrew app screenshot"
+                  src="/eh-image.png"
+                  alt="Energy Harbor Marketplace screenshot"
                   className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500"
                 />
               </div>
               <div className="absolute -bottom-4 right-4 bg-ink border border-line px-4 py-2 z-20">
-                <p className="text-xs tracking-[0.15em] uppercase text-design font-medium">UltraCrew</p>
+                <p className="text-xs tracking-[0.15em] uppercase text-design font-medium">Energy Harbor</p>
               </div>
             </motion.div>
           </div>
@@ -289,10 +302,10 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Featured project teaser */}
+      {/* Case study teaser — one row per case study */}
       <section className="pb-32 px-6 lg:px-12">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
@@ -301,9 +314,8 @@ const Home = () => {
               >
                 <p className="text-xs tracking-[0.3em] uppercase text-muted font-medium mb-4">Selected Work</p>
                 <h2 className="text-4xl lg:text-5xl font-black text-fg leading-tight mb-6">
-                  Energy<br />
-                  Platforms<br />
-                  <span className="text-muted">at Scale</span>
+                  Case<br />
+                  <span className="text-muted">Studies</span>
                 </h2>
                 <Link
                   to="/projects"
@@ -315,26 +327,29 @@ const Home = () => {
               </motion.div>
             </div>
 
-            <div className="lg:col-span-8 lg:col-start-5">
-              <motion.div
-                className="relative aspect-[16/9] overflow-hidden bg-surface"
-                initial={{ opacity: 0, scale: 0.97 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <img
-                  src="/tee-image.png"
-                  alt="Screenshot of TriEagle Energy Marketplace"
-                  className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500 hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" aria-hidden="true" />
-                <div className="absolute bottom-6 left-6">
-                  <p className="text-xs tracking-[0.2em] uppercase text-design mb-1">Lead Frontend</p>
-                  <p className="text-xl font-bold text-fg">TriEagle Energy Marketplace</p>
-                </div>
-              </motion.div>
-            </div>
+            <ol className="lg:col-span-8 lg:col-start-5 border-b border-line">
+              {caseStudies.map((study, i) => (
+                <motion.li
+                  key={study.slug}
+                  className="border-t border-line"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                >
+                  <Link to={`/work/${study.slug}`} className="group flex items-center gap-5 lg:gap-8 py-5">
+                    <div className="w-28 lg:w-44 aspect-[16/10] shrink-0 overflow-hidden border border-line">
+                      <CaseStudyThumb study={study} compact />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs tracking-[0.15em] uppercase text-code font-semibold mb-1">{study.role}</p>
+                      <h3 className="text-xl lg:text-3xl font-black tracking-tight text-fg group-hover:text-design transition-colors">{study.title}</h3>
+                    </div>
+                    <ArrowRight className="hidden sm:block h-5 w-5 shrink-0 text-muted group-hover:text-design group-hover:translate-x-1 transition-all" aria-hidden="true" />
+                  </Link>
+                </motion.li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
@@ -383,8 +398,8 @@ const Home = () => {
             >
               <div className="aspect-[3/2] lg:aspect-auto lg:h-full min-h-[320px] overflow-hidden bg-surface">
                 <img
-                  src="/soe-image.png"
-                  alt="SaveOnEnergy.com screenshot"
+                  src="/tee-image.png"
+                  alt="TriEagle Energy Marketplace screenshot"
                   className="w-full h-full object-cover opacity-75 hover:opacity-95 transition-opacity duration-500"
                 />
               </div>
