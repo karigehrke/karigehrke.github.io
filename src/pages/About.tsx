@@ -279,13 +279,9 @@ const About = () => {
               <h2 className="text-2xl font-black text-fg leading-tight mb-4">
                 Building on<br />my own time.
               </h2>
-              <Link
-                to="/projects"
-                className="group inline-flex items-center gap-2 text-xs tracking-[0.15em] uppercase font-semibold text-design hover:text-fg transition-colors"
-              >
-                See all work
-                <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              <p className="text-sm text-fg-soft leading-relaxed">
+                A crew app for ultramarathons and a plant care tracker, both still in progress. Ask me more about them.
+              </p>
             </motion.div>
 
             {/* Large image behind — cols 4–10 */}
