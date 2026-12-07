@@ -43,10 +43,15 @@ if (!/<title>.*<\/title>/.test(template)) throw new Error('dist/index.html has n
 
 for (const route of routes) {
   const html = template.replace(/<title>.*<\/title>/, head(route));
-  const file = route.path === '/' ? 'dist/index.html' : `dist${route.path}.html`;
-  await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, html);
-  console.log(`prerendered ${route.path} -> ${file}`);
+  // <route>.html serves /projects; <route>/index.html serves /projects/, which would
+  // otherwise get 404.html and a 404 status, so link previews would show the home page.
+  // Both copies keep the canonical URL without the slash.
+  const files = route.path === '/' ? ['dist/index.html'] : [`dist${route.path}.html`, `dist${route.path}/index.html`];
+  for (const file of files) {
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, html);
+  }
+  console.log(`prerendered ${route.path} -> ${files.join(', ')}`);
 }
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
