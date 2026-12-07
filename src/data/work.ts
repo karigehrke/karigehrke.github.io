@@ -49,6 +49,7 @@ export const caseStudies: CaseStudy[] = [
         body: [
           'As our token work and AI coding tools sped up UI work on shop.txu.com, small drift slipped through manual QA: a hardcoded hex, an off-scale radius, the wrong type class.',
           'The designs had gaps too, such as values with no token, or a mobile frame that missed an update the desktop frame got.',
+          'Both problems surfaced too late. Builds stalled mid-task when we discovered missing styles and tokens, which meant back-and-forth with creative and context switching for both teams. Once components were done, creative and business stakeholders spent their review time checking hex values, spacing and type styles instead of functionality. I built this so they could spend that time on what actually needs their judgment.',
         ],
       },
       {
@@ -70,6 +71,7 @@ export const caseStudies: CaseStudy[] = [
       {
         label: 'Key decisions',
         body: [
+          'Measured, not judged: I tried an internal pixel-diffing tool first, but it flagged too many inconsistencies to be useful. After researching design engineering practices for building with AI, I made tokens the source of truth for precision and consistency, and coordinated with our creative team to align on token values so handoffs match the specs.',
           'A QA pass, not an auto-fixer: it only applies fixes after approval, as reversible local edits.',
           'Built for trust: a known-gaps ledger means a value creative confirms as intentional is never flagged again, a false-positive list covers known noise like dynamic prices, hidden layers and rounding, and anything ambiguous goes to human review instead of a guess.',
           'Portable: the core workflow is separate from three per-repo config files, so adding a new repo means rewriting only those.',
@@ -77,7 +79,10 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         label: 'Results',
-        body: 'It started as my own proof of concept on shop.txu.com and has been kept in sync with the design system’s token work. I shared the pre-build report with creative stakeholders in November 2026, and an internal team building a company-wide AI tool has since added the skills to their codebase and is testing them ahead of rollout.',
+        body: [
+          'On a handful of new component builds, the pre-build audit caught many inconsistencies and missing token values before work started. That cut rework during the build and let stakeholder reviews focus on functionality instead of double-checking values Figma already specified.',
+          'It started as my own proof of concept on shop.txu.com and has been kept in sync with the design system’s token work. I shared the pre-build report with creative stakeholders in November 2026, and an internal team building a company-wide AI tool has since added the skills to their codebase and is testing them ahead of rollout.',
+        ],
       },
       {
         label: 'What I learned',
@@ -89,7 +94,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'txu-energy',
     title: 'TXU Energy Shop',
     role: 'Engineer',
-    year: 'Current',
+    year: '2025–Present',
     summary:
       'I’m an engineer on shop.txu.com and lead the projects I own. I led and built intra-template testing, a modular A/B testing system the business now uses to build and test experiences without engineering.',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
@@ -104,9 +109,11 @@ export const caseStudies: CaseStudy[] = [
       {
         label: 'Intra-template testing',
         body: [
-          'Before this system, every test on the shop needed engineering time to build. I led and built intra-template testing, a component-level A/B testing system in the homepage and offers page layouts.',
+          'Before this system, every A/B test meant building whole separate experiences and splitting traffic between them, with engineering time for each. I led and built intra-template testing, a component-level A/B testing system in the homepage and offers page layouts.',
           'Engineers build components and connect them to our experimentation and content platform, where variants of each component are made. The business team then picks components, swaps them in or out, and edits their content, so they can assemble whole experiences, target them to different audiences, and test them without engineering support.',
-          'The idea came from another team. I worked with them to understand their implementation and what they learned, then adapted it to our use case, which was different and more complex. It sits under both the homepage and the offers page, so any future test on those pages can use it.',
+          'The idea came from another team. I worked with them to understand their implementation and what they learned, then adapted it to our use case, which was harder. Most teams using this pattern have simple template-based landing pages or greenfield builds. Ours had legacy code, a site split across repos that other teams also use, and a partner who approves every test. Other teams swap out whole sections; ours uses nested slots and conditional category experiences. If a shopper picks one plan type, they see a nested slot that can run several tests at once, and another category shows different components. All of it is configurable. It sits under both the homepage and the offers page, so any future test on those pages can use it.',
+          'Instead of comparing whole experiences, the business can now test parts of a page, such as two heroes inside one experience, which reaches statistical significance sooner. The business team has run at least five tests on it so far.',
+          'I also raised a concern early: testing parts of one experience can be an anti-pattern, because reporting only sees one experience running, so a winner is hard to quantify. That pushed the business team to define what a win means up front and add the right events for reporting.',
         ],
       },
       {
@@ -152,11 +159,11 @@ export const caseStudies: CaseStudy[] = [
     sections: [
       {
         label: 'The challenge',
-        body: 'TriEagle needed its own shop, sharing a layout with our partner’s other sites while showing its own brand content. Plan and serviceability data came from internal APIs, creative, plan catalog, homepage and offers ran as parallel workstreams, and shoppers hand off to TriEagle’s existing cart flow.',
+        body: 'TriEagle needed its own shop, sharing a layout with our partner’s other sites while showing its own brand content. Plan and serviceability data came from internal APIs, creative, plan catalog, homepage and offers ran as parallel workstreams, and shoppers hand off to TriEagle’s existing cart flow. The goal was to take over the partner’s TriEagle subdomain and build it ourselves, so we could eventually run tests on it to increase conversion.',
       },
       {
         label: 'My role',
-        body: 'I scoped the project, wrote the tickets, and led two contractors while writing a large share of the code myself, including handling a staffing change partway through the build.',
+        body: 'I scoped the project, wrote the tickets, and led two contractors while writing a large share of the code myself, including handling a staffing change partway through the build. I partnered closely with the creative team to resolve design inconsistencies, and helped lead the demo of the finished site with the partner.',
       },
       {
         label: 'What I built',
@@ -173,7 +180,7 @@ export const caseStudies: CaseStudy[] = [
         label: 'Results',
         body: [
           'Largest Contentful Paint of 1.28s at the 75th percentile, well under Google’s 2.5s “good” line, and Interaction to Next Paint of about 0.11s, also in the “good” range.',
-          'After launch, the site ran for about a year with only security patches and dependency upgrades.',
+          'After launch, the site ran for about a year with only security patches and dependency upgrades, which I shared with teammates depending on sprint capacity.',
         ],
       },
       {
@@ -190,9 +197,9 @@ export const caseStudies: CaseStudy[] = [
     year: '2024–2025',
     summary:
       'I built the customer-facing and compliance layer of one shopping experience serving seven state energy brands: Illinois, Massachusetts, Maryland, Michigan, New Jersey, Ohio and Pennsylvania.',
-    technologies: ['Next.js', 'React', 'TypeScript', 'New Relic'],
+    technologies: ['Next.js', 'React', 'TypeScript', 'Cypress', 'New Relic'],
     art: 'domains',
-    status: 'Not publicly live',
+    status: 'Paused; relaunch under discussion',
     sections: [
       {
         label: 'The challenge',
@@ -213,9 +220,13 @@ export const caseStudies: CaseStudy[] = [
       {
         label: 'The hard parts',
         body: [
-          'Legal copy that depends on location and a remote service: disclaimers vary by state and utility, and the source can be slow or down. The fallback went through a few iterations before it held.',
-          'Many shapes of ZIP: one ZIP can map to several utilities and one or both commodities, and each combination needed the right choices and the right disclosures.',
+          'Legal copy that depends on location and a remote service: disclaimers vary by state and utility, and the source can be slow or down. The fallback went through a few iterations before it held. We decided that if the platform didn’t load, the site would show every hardcoded disclaimer. Over-disclosing is safer than leaving out language the law requires.',
+          'Many shapes of ZIP: one ZIP can map to several utilities and one or both commodities, and each combination needed the right choices and the right disclosures. We tested electric-only, gas-only, multiple-utility, and gas-and-electric ZIPs across experiences, with extensive manual testing plus Cypress tests that walk through each experience.',
         ],
+      },
+      {
+        label: 'Results',
+        body: 'Built by a team of three to four engineers, all seven state brands launched. Some states were turned off shortly after, and the domain was later paused for business reasons. Re-enabling it is under discussion.',
       },
       {
         label: 'What I’d do differently',
