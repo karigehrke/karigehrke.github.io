@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Overprint K: the design ink and the code ink, offset, with their overlap in the third ink. -->
+  <defs>
+    <!-- One outline: stem, upper arm, and a lower arm branching off the upper arm's underside. -->
+    <path id="k" d="M0 0h5v7.2L11.8 0H18l-8.5 9L18 18h-6.2l-5.4-5.72L5 13.76V18H0z" />
+    <clipPath id="design-ink">
+      <use href="#k" x="6" y="6" />
+    </clipPath>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#11131D" />
+  <use href="#k" x="6" y="6" fill="#FF7A66" />
+  <use href="#k" x="8" y="8" fill="#A3AEFF" />
+  <g clip-path="url(#design-ink)">
+    <use href="#k" x="8" y="8" fill="#E6F56B" />
+  </g>
+</svg>
