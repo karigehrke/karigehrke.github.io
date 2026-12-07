@@ -7,7 +7,7 @@ import { caseStudies } from '../data/work';
 
 const marqueeItems = [
   'React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Figma',
-  'Design Systems', 'Design Tokens', 'UI Engineering', 'Motion Design', 'Claude Code', 'Figma MCP', 'GraphQL', 'Node.js',
+  'Design Systems', 'Design Tokens', 'UI Engineering', 'Claude Code', 'Figma MCP', 'GraphQL', 'Node.js',
 ];
 
 const Home = () => {
@@ -187,7 +187,7 @@ const Home = () => {
             >
               <div className="aspect-[4/3] overflow-hidden bg-surface">
                 <img
-                  src="/txu-monarch.jpg"
+                  src="/txu-shop.jpg"
                   alt="TXU Energy shop homepage screenshot"
                   className="w-full h-full object-cover object-top opacity-80 hover:opacity-100 transition-opacity duration-500"
                 />
@@ -261,14 +261,6 @@ const Home = () => {
                 },
                 {
                   num: '03',
-                  title: 'Interaction Design',
-                  desc: 'Thoughtful micro-interactions and motion that make interfaces feel alive without getting in the way.',
-                  wide: true,
-                  titleHover: 'group-hover:text-design',
-                  arrowHover: 'group-hover:text-design',
-                },
-                {
-                  num: '04',
                   title: 'AI Workflows',
                   desc: 'Internal tools and team workflows built with Claude Code, Cursor, Copilot, and Codex, including automated visual QA that compares live code against Figma.',
                   wide: true,
