@@ -9,27 +9,32 @@
     {
       "path": "/projects",
       "title": "Work · Kari Gehrke",
-      "description": "Case studies from Kari Gehrke: an AI visual QA tool that checks live code against Figma, the TXU Energy shop, and a multi-state energy platform."
+      "description": "Case studies from Kari Gehrke: an AI workflow that checks code against Figma, a modular A/B testing system on the TXU Energy shop, the TriEagle Energy build, and a seven-state energy platform."
     },
     {
       "path": "/work/ai-visual-qa",
-      "title": "AI Visual QA Tool · Kari Gehrke",
-      "description": "Case study: an internal AI tool that compares live frontend output against Figma source files to catch design drift before it ships."
+      "title": "AI Visual QA Workflow · Kari Gehrke",
+      "description": "Case study: a two-stage AI workflow that checks Figma designs and built code against design tokens using measured values."
     },
     {
       "path": "/work/txu-energy",
       "title": "TXU Energy Shop · Kari Gehrke",
-      "description": "Case study: leading the homepage-to-offers experience on shop.txu.com, from ZIP-first hero to plan types matched to how a home uses energy."
+      "description": "Case study: building intra-template testing, a modular A/B testing system on shop.txu.com, plus plan tests, a cart audit, and the design token system."
+    },
+    {
+      "path": "/work/trieagle-energy",
+      "title": "TriEagle Energy Shop · Kari Gehrke",
+      "description": "Case study: leading the 2025 build of shop.trieagleenergy.com from first commit to launch, with observability built in from day one."
     },
     {
       "path": "/work/usge-platform",
-      "title": "Multi-State Energy Platform · Kari Gehrke",
-      "description": "Case study: the architecture behind one codebase serving seven energy shopping domains."
+      "title": "One Codebase, Seven State Brands · Kari Gehrke",
+      "description": "Case study: the customer-facing and compliance layer of one energy shopping platform serving seven state brands."
     },
     {
       "path": "/about",
       "title": "About · Kari Gehrke",
-      "description": "Former graphic designer turned frontend engineer, now lead engineer on energy storefronts at Red Ventures, including shop.txu.com."
+      "description": "Former graphic designer turned frontend engineer, building energy storefronts at Red Ventures and leading projects from A/B testing systems to AI QA workflows."
     },
     {
       "path": "/lab",

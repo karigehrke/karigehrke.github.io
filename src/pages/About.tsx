@@ -70,8 +70,8 @@ const About = () => {
                 crafting layouts, visual hierarchies, and vector graphics for national publications.
               </p>
               <p className="text-fg-soft leading-relaxed">
-                Today I'm the lead engineer on energy storefronts at Red Ventures, including shop.txu.com,
-                and I partner with creative teams to get frontend codebases ready for AI coding tools and design-to-code pipelines.
+                Today I build energy storefronts at Red Ventures, including shop.txu.com, and lead the projects
+                I own, from a modular A/B testing system to an AI workflow that keeps design and code in sync.
               </p>
             </motion.div>
 
@@ -84,7 +84,7 @@ const About = () => {
             >
               <div className="aspect-[4/3] overflow-hidden bg-surface">
                 <img
-                  src="/txu-monarch.jpg"
+                  src="/txu-shop.jpg"
                   alt="TXU Energy shop homepage screenshot"
                   className="w-full h-full object-cover object-top opacity-75"
                 />
@@ -172,7 +172,6 @@ const About = () => {
                     ['Figma MCP', 'Both'],
                     ['WCAG Accessibility', 'Both'],
                     ['Claude Code / Cursor', 'Engineering'],
-                    ['Motion / Framer', 'Both'],
                     ['GraphQL / Node.js', 'Engineering'],
                     ['Cypress / Jest', 'Engineering'],
                   ].map(([name, type]) => (
@@ -213,7 +212,7 @@ const About = () => {
                   title: 'Engineer (Frontend, UX/UI focus)',
                   company: 'Red Ventures',
                   period: '2021 — Present',
-                  description: 'Lead engineer for shop.txu.com, my primary focus today, and for shop.energyharbor.com and shop.trieagleenergy.com. Built themeable components used across Bankrate, CNET, and SaveOnEnergy, plus an internal AI tool that checks live code against Figma. Create team workflows with Claude Code, Cursor, Copilot, and Codex, and mentor through code reviews and pair programming.',
+                  description: 'Build e-commerce storefronts for an energy partner’s brands, including shop.txu.com and shop.trieagleenergy.com, and lead the projects I own. Led and built intra-template testing on shop.txu.com, led the 2025 build of shop.trieagleenergy.com, and built an AI QA workflow that checks code against Figma, now being integrated into an internal company tool. Earlier, built themeable components used across Bankrate, CNET, and SaveOnEnergy. Mentor through code reviews and pair programming.',
                   tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Cypress', 'Claude Code', 'Figma MCP'],
                   accent: 'text-code',
                 },

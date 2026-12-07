@@ -107,7 +107,7 @@ const Projects = () => (
           </motion.h1>
         </div>
         <p className="lg:col-span-5 text-fg-soft leading-relaxed">
-          Three case studies on design, code, and the tools that keep them in sync, plus the platform work around them.
+          Four case studies on design, code, and the tools that keep them in sync, plus the platform work around them.
         </p>
       </div>
     </section>

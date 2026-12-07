@@ -117,7 +117,11 @@ const CaseStudy = () => {
           {study.sections.map((section) => (
             <div key={section.label} className="grid lg:grid-cols-12 gap-4 lg:gap-8 border-t border-line py-10">
               <h2 className="lg:col-span-3 text-xs tracking-[0.3em] uppercase text-muted pt-1">{section.label}</h2>
-              <p className="lg:col-span-7 text-lg text-fg-soft leading-relaxed">{section.body}</p>
+              <div className="lg:col-span-7 space-y-5">
+                {(Array.isArray(section.body) ? section.body : [section.body]).map((para) => (
+                  <p key={para} className="text-lg text-fg-soft leading-relaxed">{para}</p>
+                ))}
+              </div>
             </div>
           ))}
         </div>
