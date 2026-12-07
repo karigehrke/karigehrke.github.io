@@ -25,6 +25,13 @@ const AnimatedRoutes = () => {
   const location = useLocation();
   usePageMeta(location.pathname);
 
+  // GitHub Pages paths are case-sensitive, so /About lands on 404.html and the app.
+  // Swap it for the lowercase URL so the address, title and case study slug all match.
+  const lowercase = location.pathname.toLowerCase();
+  if (lowercase !== location.pathname) {
+    return <Navigate to={{ pathname: lowercase, search: location.search, hash: location.hash }} replace />;
+  }
+
   return (
     <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo(0, 0)}>
       <motion.div
